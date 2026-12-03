@@ -1,4 +1,4 @@
 interface:
-  display_name: "网文市场扫榜与选题雷达"
-  short_description: "合并短篇与长篇网文扫榜：优先用 Ego Browser 或内置浏览器模拟采集公开榜单，经样本质量门产出扫榜报告与下游兼容选题简报"
-  default_prompt: "使用 $webnovel-market-radar 针对指定平台与赛道（短篇/长篇/跨体量）通过 Ego Browser 或内置浏览器采集公开榜单，执行防幻觉样本校验并生成可直接对接写作技能的扫榜报告与选题简报。"
+  display_name: "网文与AI短剧市场扫榜雷达"
+  short_description: "三轨市场扫榜（短篇网文 / 商业长篇网文 / AI短剧与漫剧）：优先用 Ego Browser 或内置浏览器采集公开榜单与创作者后台，经质量门产出扫榜报告与四路兼容选题简报"
+  default_prompt: "使用 $webnovel-market-radar 针对指定平台与赛道（short/long/ai-drama/both）通过 Ego Browser 或内置浏览器采集公开榜单与创作者后台，执行防幻觉样本质量门校验，并生成可直接对接 webnovel-short-studio、webnovel-long-studio、ai-drama-script-studio 或长篇三件套的扫榜报告与选题简报。"

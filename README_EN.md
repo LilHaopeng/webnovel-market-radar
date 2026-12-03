@@ -2,7 +2,11 @@
 
 [简体中文](README.md) | **English**
 
-A tri-track market ranking scanner and topic-brief generator Agent Skill covering **Short Webnovels (8k–50k words)**, **Serialized Long Webnovels (300k+ words)**, and **AI Short Dramas / Comic Dramas / Comedy Shorts**. Prioritizes real-time manual browser simulation via **Ego Browser (`ego-browser`)** or the built-in **`browser` subagent**, enforces anti-hallucination sample quality gates, and outputs standardized `扫榜报告.md` (Market Scan Report) and `选题简报.md` (Topic Brief) files—decoupling internal one-line pitch summaries from diversified 3-style title options—that hand off directly to downstream writing and scriptwriting skills. Current version: **v1.2.0**.
+A tri-track market ranking scanner and topic-brief generator Agent Skill covering **Short Webnovels (8k–50k words)**, **Serialized Long Webnovels (300k+ words)**, and **AI Short Dramas / Comic Dramas / Comedy Shorts**. Prioritizes real-time manual browser simulation via **Ego Browser (`ego-browser`)** or the built-in **`browser` subagent**, enforces anti-hallucination sample quality gates, and outputs standardized `扫榜报告.md` (Market Scan Report) and `选题简报.md` (Topic Brief) files—decoupling internal one-line pitch summaries from diversified 3-style title options—that hand off directly to downstream writing and scriptwriting skills. Current version: **v1.4.0**.
+
+## What's New in v1.4.0
+- Expanded downstream handoff from 3 to 4 tracks by adding `webnovel-long-studio` (commercial serialized long webnovels) alongside Fanqie/Hongguo 40x voiceover guidelines.
+- Upgraded `init_scan_session.py` (canonical platform slug normalization & quote defaults) and `validate_scan.py` (anti-hallucination sample table row-count verification & track-specific field checks), plus UTF-8 stdio guards.
 
 ## Three Market Tracks
 

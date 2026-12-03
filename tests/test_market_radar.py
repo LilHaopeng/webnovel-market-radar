@@ -42,10 +42,9 @@ class WebnovelMarketRadarTests(unittest.TestCase):
                 self.assertTrue(report_md.exists())
                 self.assertTrue(brief_md.exists())
 
-                # Fill placeholders in the generated template
+                # Fill placeholders in the generated template (baseline keeps sample count 0)
                 import re
                 rep_text = report_md.read_text(encoding="utf-8")
-                rep_text = rep_text.replace("有效样本数：0", "有效样本数：5")
                 rep_text = re.sub(r"\[待填[^\]]*\]", "内置平台基线参考", rep_text)
                 report_md.write_text(rep_text, encoding="utf-8")
 
@@ -65,6 +64,17 @@ class WebnovelMarketRadarTests(unittest.TestCase):
                     encoding="utf-8",
                 )
                 self.assertEqual(r_val.returncode, 0, r_val.stdout + "\n" + r_val.stderr)
+
+                # Anti-hallucination guard: claiming samples without sample rows must fail
+                report_md.write_text(rep_text.replace("有效样本数：0", "有效样本数：5"), encoding="utf-8")
+                r_bad = subprocess.run(
+                    [sys.executable, str(SCRIPTS_DIR / "validate_scan.py"), "--dir", str(session_dir)],
+                    capture_output=True,
+                    text=True,
+                    encoding="utf-8",
+                )
+                self.assertNotEqual(r_bad.returncode, 0)
+                self.assertIn("sample_table_mismatch", r_bad.stdout + r_bad.stderr)
 
 
 if __name__ == "__main__":
